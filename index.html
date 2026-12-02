@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FEFAF3">
+  <meta name="description" content="SleepLens — an explainable machine-learning research demonstration for student sleep and study-related well-being.">
+  <title>SleepLens | Explainable AI Research Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem("sleeplens-theme");
+        if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-view="overview" aria-label="SleepLens overview">
+      <span class="brand-mark">✳</span>
+      <span class="brand-copy"><strong>SLEEPLENS<span>.</span></strong><small>EXPLAINABLE AI RESEARCH LAB</small></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="overview">Overview</button>
+      <button class="nav-link" data-view="predict">Prediction studio</button>
+      <button class="nav-link" data-view="insights">SHAP insights</button>
+      <button class="nav-link" data-view="methodology">Methodology</button>
+    </nav>
+
+    <div class="top-actions">
+      <span class="api-status" id="api-status"><i></i><span>Checking API</span></span>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle theme">
+        <span id="theme-symbol">☾</span><span class="theme-word">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> STUDENT WELL-BEING · BANGLADESH</div>
+          <h1>Understand the patterns.<br><em>Explore the predictions.</em></h1>
+          <p class="hero-lead">An explainable machine-learning research prototype exploring how smartphone-use patterns and academic context relate to student sleep and study-related exhaustion.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-view="predict">Open prediction studio <span>↗</span></button>
+            <button class="btn btn-secondary" data-view="insights">Explore model insights</button>
+          </div>
+          <div class="hero-footnote"><span class="tiny-spark">✳</span> Research demonstration · Not a diagnostic or clinical tool</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="hero-orb"><span class="orb-moon">☾</span><span class="orb-star star-a">✳</span><span class="orb-star star-b">✦</span></div>
+          <div class="floating-note note-top"><span class="note-icon sage">◒</span><span><b>3 experiments</b><small>One research framework</small></span></div>
+          <div class="floating-note note-bottom"><span class="note-icon blush">✧</span><span><b>Explainable AI</b><small>Four SHAP analyses</small></span></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">◎</span><strong>466</strong><span>Student responses</span><small>Final questionnaire dataset</small></article>
+        <article class="stat-card"><span class="stat-icon">⌖</span><strong>39</strong><span>Universities</span><small>Across Bangladesh</small></article>
+        <article class="stat-card"><span class="stat-icon">◇</span><strong>03</strong><span>Experiments</span><small>Two regression · one classification</small></article>
+        <article class="stat-card"><span class="stat-icon">✳</span><strong>04</strong><span>SHAP analyses</span><small>Global model explanations</small></article>
+      </div>
+
+      <div class="section-heading">
+        <div><span class="eyebrow">THE RESEARCH FRAMEWORK</span><h2>Three connected prediction tasks</h2></div>
+        <span class="section-aside">Results from the saved nested-CV evaluation</span>
+      </div>
+
+      <div class="experiment-grid">
+        <article class="experiment-card experiment-blue">
+          <div class="experiment-top"><span class="experiment-number">E1</span><span class="tag">Regression</span></div>
+          <div class="experiment-symbol">☾</div>
+          <h3>Sleep duration</h3>
+          <p>Predict average self-reported sleep duration and compare Phone Only with Combined predictors.</p>
+          <div class="metric-line"><strong>0.1712</strong><span>Mean R² · Combined</span></div>
+          <div class="metric-pair"><span>MAE <b>0.7430 h</b></span><span>RMSE <b>0.9609 h</b></span></div>
+        </article>
+        <article class="experiment-card experiment-green">
+          <div class="experiment-top"><span class="experiment-number">E2</span><span class="tag">Classification</span></div>
+          <div class="experiment-symbol">◉</div>
+          <h3>Short-sleep status</h3>
+          <p>Classify the project-defined short-sleep group using the Combined feature set.</p>
+          <div class="metric-line"><strong>71.03%</strong><span>Mean outer-fold accuracy</span></div>
+          <div class="metric-pair"><span>Macro-F1 <b>70.51%</b></span><span>ROC-AUC <b>0.7506</b></span></div>
+        </article>
+        <article class="experiment-card experiment-pink">
+          <div class="experiment-top"><span class="experiment-number">E3</span><span class="tag">Exploratory regression</span></div>
+          <div class="experiment-symbol">✧</div>
+          <h3>Study-related exhaustion</h3>
+          <p>Predict the exploratory six-item exhaustion composite using Combined predictors and C2.</p>
+          <div class="metric-line"><strong>0.1198</strong><span>Mean R²</span></div>
+          <div class="metric-pair"><span>MAE <b>0.3079</b></span><span>RMSE <b>0.4643</b></span></div>
+        </article>
+      </div>
+      <p class="small-note">Metrics are evaluation results from nested cross-validation. They are not the confidence or accuracy of an individual prediction.</p>
+
+      <div class="bottom-feature">
+        <div class="bottom-feature-copy">
+          <span class="eyebrow">FROM RESEARCH TO INTERPRETATION</span>
+          <h2>More than a prediction.</h2>
+          <p>Explore what the trained models predict, then review the global SHAP patterns that help explain which questionnaire features influenced the fitted models.</p>
+          <button class="text-link" data-view="insights">View explainability insights <span>→</span></button>
+        </div>
+        <div class="feature-orbit" aria-hidden="true"><span class="feature-core">✳</span><span class="feature-ring ring-one"></span><span class="feature-ring ring-two"></span><span class="feature-dot dot-one"></span><span class="feature-dot dot-two"></span></div>
+      </div>
+    </section>
+
+    <!-- PREDICTION STUDIO -->
+    <section class="view" id="view-predict">
+      <div class="page-intro">
+        <div><span class="eyebrow">INTERACTIVE RESEARCH DEMONSTRATION</span><h1>Prediction studio<span>.</span></h1><p>Enter a questionnaire profile to run the three saved research models.</p></div>
+        <div class="intro-chip"><span>✳</span> Live model inference</div>
+      </div>
+
+      <div class="notice-card"><span class="notice-icon">ⓘ</span><div><strong>Research-use notice</strong><p>These are model-based estimates from an observational student survey. They are not medical advice, a diagnosis, or evidence that changing a behaviour will cause a particular outcome.</p></div></div>
+
+      <form id="prediction-form">
+        <div class="form-section">
+          <div class="form-section-head"><span class="step-bubble">01</span><div><h2>Academic & personal context</h2><p>Combined predictors used by E1 Combined, E2 and E3.</p></div><span class="section-count">10 fields</span></div>
+          <div class="form-grid">
+            <label class="field"><span>University type <small>A2</small></span><select name="A2" required><option>Public university</option><option>Private university</option></select></label>
+            <label class="field"><span>Age group <small>A4</small></span><select name="A4" required><option>18 - 20</option><option selected>21 - 23</option><option>24 - 26</option><option>27 or above</option></select></label>
+            <label class="field"><span>Gender <small>A5</small></span><select name="A5" required><option>Woman</option><option>Man</option></select></label>
+            <label class="field"><span>Current study level <small>A6</small></span><select name="A6" required><option>1st year</option><option>2nd year</option><option selected>3rd year</option><option>4th year</option><option>5th year or above</option><option>Postgraduate</option></select></label>
+            <label class="field"><span>Living arrangement <small>A7</small></span><select name="A7" required><option>University hall / hostel</option><option>Shared rented accommodation / mess</option><option selected>With family</option><option>Alone / other arrangement</option></select></label>
+            <label class="field"><span>Paid work alongside study <small>A8</small></span><select name="A8" required><option selected>No</option><option>Yes, part-time</option><option>Yes, full-time</option></select></label>
+            <label class="field"><span>Independent study time <small>A9</small></span><select name="A9" required><option>Less than 1 hour</option><option>1 to less than 2 hours</option><option selected>2 to less than 4 hours</option><option>4 hours or more</option></select></label>
+            <label class="field"><span>Classes before 9 a.m. <small>A10</small></span><select name="A10" required><option selected>1-2 days per week</option><option>3-4 days per week</option><option>5 or more days per week</option><option>Never</option></select></label>
+            <label class="field"><span>Academic workload pressure <small>Survey E1</small></span><select name="E1" required><option>None</option><option selected>Moderate</option><option>A little</option><option>High</option><option>Very High</option></select></label>
+            <label class="field"><span>Caffeine after 6 p.m. <small>Survey E2</small></span><select name="E2" required><option>Never</option><option>Less than once a week</option><option selected>1 - 2 nights a week</option><option>3 - 4 nights a week</option><option>5 - 7 nights a week</option></select></label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head"><span class="step-bubble">02</span><div><h2>Smartphone-use patterns</h2><p>Phone-only features B1–B9, using the study's original response bands.</p></div><span class="section-count">9 fields</span></div>
+          <div class="form-grid">
+            <label class="field"><span>Phone use within 60 minutes before sleep <small>B1 · nights/week</small></span><select name="B1" required><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+            <label class="field"><span>Active phone use in the final hour <small>B2 · approximate minutes</small></span><select name="B2" required><option>0 minutes</option><option>1–15 minutes</option><option selected>16–30 minutes</option><option>31–45 minutes</option><option>46–60 minutes</option></select></label>
+            <label class="field"><span>Phone use after midnight <small>B3 · nights/week</small></span><select name="B3" required><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+            <label class="field"><span>Use after planned stop/sleep time <small>B4 · nights/week</small></span><select name="B4" required><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+            <label class="field"><span>Checking phone after waking at night <small>B5 · nights/week</small></span><select name="B5" required><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+            <label class="field"><span>Notifications during intended sleep <small>B6</small></span><select name="B6" required><option>Yes</option><option selected>No</option><option>It varies</option></select></label>
+            <label class="field field-wide"><span>Main reason for phone use near bedtime <small>B7</small></span><select name="B7" required><option selected>Academic work / study</option><option>Social media scrolling</option><option>Videos / entertainment / gaming</option><option>Messaging / calls</option><option>News / browsing</option><option>I usually do not use a phone near bedtime</option><option>Other</option></select></label>
+            <label class="field"><span>Total daily screen time <small>B8 · approximate hours</small></span><select name="B8" required><option>Less than 2 hours</option><option>2 to less than 4 hours</option><option selected>4 to less than 6 hours</option><option>6 to less than 8 hours</option><option>8 hours or more</option><option>Not sure</option></select></label>
+            <label class="field"><span>Usual bedtime <small>B9</small></span><select name="B9" required><option>Before 10:00 p.m.</option><option>10:00–10:59 p.m.</option><option selected>11:00–11:59 p.m.</option><option>12:00–12:59 a.m.</option><option>1:00 a.m. or later</option><option>No consistent time</option></select></label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head"><span class="step-bubble">03</span><div><h2>Sleep information</h2><p>This value is used only as an E3 predictor. It is not passed to E1 or E2.</p></div><span class="section-count">1 field</span></div>
+          <div class="form-grid sleep-grid">
+            <label class="field"><span>Average sleep duration <small>C2 · hours per night</small></span><input name="C2" type="number" min="4" max="10" step="0.1" value="6.5" required><small class="field-hint">The observed C2 range in the research dataset was 4–10 hours.</small></label>
+            <div class="input-explainer"><span class="explainer-icon">↳</span><div><strong>Leakage-aware input handling</strong><p>C2 is excluded from E1 and E2 feature rows. It is included only in the E3 model, matching the experiment definitions.</p></div></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" type="button" id="reset-sample">Restore sample profile</button>
+          <button class="btn btn-primary btn-run" type="submit" id="run-prediction"><span>Run all three experiments</span><b>↗</b></button>
+        </div>
+      </form>
+
+      <div class="loading-card" id="loading-card" hidden><span class="loader"></span><div><strong>Running the saved models…</strong><small>Preprocessing the questionnaire and generating E1, E2 and E3 outputs.</small></div></div>
+      <div class="error-card" id="error-card" hidden role="alert"></div>
+
+      <section class="results-panel" id="results-panel" hidden aria-live="polite">
+        <div class="results-heading"><div><span class="eyebrow">MODEL INFERENCE COMPLETE</span><h2>Your research results</h2><p>Generated by the saved model pipelines included with this project.</p></div><span class="result-stamp">✳ LIVE INFERENCE</span></div>
+        <div class="prediction-grid">
+          <article class="prediction-card">
+            <div class="prediction-card-top"><span class="experiment-number">E1</span><span class="tag">Phone Only · CatBoost</span></div>
+            <small>Predicted sleep duration</small><strong class="prediction-value" id="e1-phone">—</strong><span class="prediction-unit">hours per night</span>
+            <p>Uses smartphone-use features B1–B9.</p>
+          </article>
+          <article class="prediction-card">
+            <div class="prediction-card-top"><span class="experiment-number">E1</span><span class="tag">Combined · CatBoost</span></div>
+            <small>Predicted sleep duration</small><strong class="prediction-value" id="e1-combined">—</strong><span class="prediction-unit">hours per night</span>
+            <p>Uses smartphone-use and academic-context features.</p>
+          </article>
+          <article class="prediction-card prediction-e2">
+            <div class="prediction-card-top"><span class="experiment-number">E2</span><span class="tag">Random Forest</span></div>
+            <small>Predicted short-sleep class</small><strong class="prediction-class" id="e2-class">—</strong><span class="prediction-unit" id="e2-threshold">Project threshold: under 7 hours</span>
+            <div class="probability-wrap"><div class="probability-label"><span>Model-estimated short-sleep probability</span><b id="e2-probability">—</b></div><div class="probability-track"><span id="e2-probability-bar"></span></div></div>
+          </article>
+          <article class="prediction-card prediction-e3">
+            <div class="prediction-card-top"><span class="experiment-number">E3</span><span class="tag">CatBoost · Exploratory</span></div>
+            <small>Predicted exhaustion composite</small><strong class="prediction-value" id="e3-score">—</strong><span class="prediction-unit">original questionnaire scale: 1–5</span>
+            <p>Six-item exploratory study-related exhaustion target. Not a validated burnout diagnosis.</p>
+          </article>
+        </div>
+        <div class="results-footnote"><strong>Interpret carefully:</strong> These are individual model outputs, not validated personal forecasts. E1 and E3 regression values may be affected by the modest predictive performance reported in the research. E3 is an exploratory composite.</div>
+      </section>
+    </section>
+
+    <!-- SHAP INSIGHTS -->
+    <section class="view" id="view-insights">
+      <div class="page-intro">
+        <div><span class="eyebrow">EXPLAINABLE MACHINE LEARNING</span><h1>Inside the models<span>.</span></h1><p>Explore the four SHAP analyses generated during the research experiments.</p></div>
+        <div class="intro-chip"><span>✳</span> Global explanations</div>
+      </div>
+      <div class="notice-card"><span class="notice-icon">ⓘ</span><div><strong>How to read these plots</strong><p>These are global SHAP explanations from the research run. They summarize feature contributions across the evaluated samples; they are not personalised explanations for a new prediction and do not establish causation.</p></div></div>
+
+      <div class="shap-grid">
+        <article class="shap-card">
+          <div class="shap-card-head"><div><span class="experiment-number">E1</span><h3>Phone Only · CatBoost</h3><p>Sleep-duration regression</p></div><span class="tag">Global SHAP</span></div>
+          <img src="assets/shap-e1-phone.png" alt="SHAP beeswarm plot for E1 Phone Only CatBoost" loading="lazy">
+          <div class="feature-rank"><h4>Top question-level features</h4>
+            <div class="rank-row"><span>B5 · Night-time phone checking</span><b>0.1388</b><i style="--bar:100%"></i></div>
+            <div class="rank-row"><span>B6 · Sleep-period notifications</span><b>0.1257</b><i style="--bar:90.6%"></i></div>
+            <div class="rank-row"><span>B9 · Usual bedtime</span><b>0.1254</b><i style="--bar:90.4%"></i></div>
+            <div class="rank-row"><span>B1 · Phone use before sleep</span><b>0.1107</b><i style="--bar:79.8%"></i></div>
+            <div class="rank-row"><span>B7 · Main bedtime phone purpose</span><b>0.1089</b><i style="--bar:78.5%"></i></div>
+          </div>
+        </article>
+        <article class="shap-card">
+          <div class="shap-card-head"><div><span class="experiment-number">E1</span><h3>Combined · CV-selected</h3><p>Sleep-duration regression</p></div><span class="tag">Global SHAP</span></div>
+          <img src="assets/shap-e1-combined.png" alt="SHAP beeswarm plot for E1 Combined CatBoost" loading="lazy">
+          <div class="feature-rank"><h4>Top question-level features</h4>
+            <div class="rank-row"><span>B5 · Night-time phone checking</span><b>0.1069</b><i style="--bar:100%"></i></div>
+            <div class="rank-row"><span>B6 · Sleep-period notifications</span><b>0.1062</b><i style="--bar:99.4%"></i></div>
+            <div class="rank-row"><span>B9 · Usual bedtime</span><b>0.0975</b><i style="--bar:91.2%"></i></div>
+            <div class="rank-row"><span>B7 · Main bedtime phone purpose</span><b>0.0938</b><i style="--bar:87.7%"></i></div>
+            <div class="rank-row"><span>B1 · Phone use before sleep</span><b>0.0643</b><i style="--bar:60.2%"></i></div>
+          </div>
+        </article>
+        <article class="shap-card">
+          <div class="shap-card-head"><div><span class="experiment-number">E2</span><h3>Combined · Random Forest</h3><p>Short-sleep classification</p></div><span class="tag">Global SHAP</span></div>
+          <img src="assets/shap-e2.png" alt="SHAP beeswarm plot for E2 Combined Random Forest" loading="lazy">
+          <div class="feature-rank"><h4>Top question-level features</h4>
+            <div class="rank-row"><span>B9 · Usual bedtime</span><b>0.0568</b><i style="--bar:100%"></i></div>
+            <div class="rank-row"><span>A9 · Independent study hours</span><b>0.0309</b><i style="--bar:54.4%"></i></div>
+            <div class="rank-row"><span>B2 · Active phone minutes</span><b>0.0252</b><i style="--bar:44.4%"></i></div>
+            <div class="rank-row"><span>B7 · Main bedtime phone purpose</span><b>0.0250</b><i style="--bar:44.1%"></i></div>
+            <div class="rank-row"><span>B5 · Night-time phone checking</span><b>0.0242</b><i style="--bar:42.6%"></i></div>
+          </div>
+        </article>
+        <article class="shap-card">
+          <div class="shap-card-head"><div><span class="experiment-number">E3</span><h3>Combined + C2 · CatBoost</h3><p>Study-related exhaustion regression</p></div><span class="tag">Global SHAP</span></div>
+          <img src="assets/shap-e3.png" alt="SHAP beeswarm plot for E3 Combined plus C2 CatBoost" loading="lazy">
+          <div class="feature-rank"><h4>Top question-level features</h4>
+            <div class="rank-row"><span>B6 · Sleep-period notifications</span><b>0.0558</b><i style="--bar:100%"></i></div>
+            <div class="rank-row"><span>B5 · Night-time phone checking</span><b>0.0515</b><i style="--bar:92.4%"></i></div>
+            <div class="rank-row"><span>B9 · Usual bedtime</span><b>0.0362</b><i style="--bar:64.9%"></i></div>
+            <div class="rank-row"><span>E2 · Evening caffeine</span><b>0.0343</b><i style="--bar:61.4%"></i></div>
+            <div class="rank-row"><span>B2 · Active phone minutes</span><b>0.0286</b><i style="--bar:51.2%"></i></div>
+          </div>
+        </article>
+      </div>
+      <div class="insight-callout"><span>✳</span><div><strong>Research interpretation</strong><p>B5, B6 and B9 repeatedly appear among influential questionnaire-level features across the fitted models. SHAP values describe model behaviour in this dataset; they should not be interpreted as causal effects or as instructions for an individual student.</p></div></div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section class="view" id="view-methodology">
+      <div class="page-intro">
+        <div><span class="eyebrow">RESEARCH TRANSPARENCY</span><h1>Methodology & evidence<span>.</span></h1><p>A concise view of the dataset, experimental design, validation and reported limitations.</p></div>
+        <div class="intro-chip"><span>◎</span> Reproducible workflow</div>
+      </div>
+
+      <div class="method-stats">
+        <div><small>Final responses</small><strong>466</strong></div><div><small>Universities</small><strong>39</strong></div><div><small>Source columns</small><strong>41</strong></div><div><small>Random seed</small><strong>42</strong></div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">EXPERIMENT DESIGN</span><h2>How the research is structured</h2></div></div>
+      <div class="method-timeline">
+        <article><span class="timeline-num">01</span><div><h3>Dataset audit & feature engineering</h3><p>Questionnaire responses were audited. B1, B3, B4 and B5 were represented as nights per week; B2 and B8 used response-band midpoints; B9 bedtime was cyclically encoded.</p></div></article>
+        <article><span class="timeline-num">02</span><div><h3>E1 · Sleep-duration regression</h3><p>Predict C2 in hours using Phone Only features (B1–B9) and Combined smartphone-use plus academic-context features.</p></div></article>
+        <article><span class="timeline-num">03</span><div><h3>E2 · Short-sleep classification</h3><p>Classify C2 below 7 hours versus 7 hours or more using Combined predictors. C2 is the label source, never an E2 input feature.</p></div></article>
+        <article><span class="timeline-num">04</span><div><h3>E3 · Study-related exhaustion regression</h3><p>Predict the mean of D1, D2, D3, D5, D6 and D7 (Never=1 to Always=5) using Combined predictors plus C2.</p></div></article>
+        <article><span class="timeline-num">05</span><div><h3>Validation & explainability</h3><p>Primary nested five-fold outer / three-fold inner CV, repeated five-fold CV twice as a benchmark, supplementary university-wise GroupKFold, and four SHAP analyses.</p></div></article>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">MODEL EVALUATION</span><h2>Reported evaluation evidence</h2></div></div>
+      <div class="evidence-grid">
+        <figure class="evidence-card"><img src="assets/e1-actual-vs-predicted.png" alt="E1 Combined actual versus predicted plot" loading="lazy"><figcaption><b>E1 · Actual vs predicted</b><span>Combined nested-CV pooled out-of-fold predictions</span></figcaption></figure>
+        <figure class="evidence-card"><img src="assets/e2-confusion-matrix.png" alt="E2 nested-CV confusion matrix" loading="lazy"><figcaption><b>E2 · Confusion matrix</b><span>Nested-CV pooled out-of-fold classification</span></figcaption></figure>
+        <figure class="evidence-card"><img src="assets/e2-roc-curve.png" alt="E2 nested-CV ROC curve" loading="lazy"><figcaption><b>E2 · ROC curve</b><span>Pooled out-of-fold ROC-AUC = 0.7475</span></figcaption></figure>
+        <figure class="evidence-card"><img src="assets/e3-actual-vs-predicted.png" alt="E3 actual versus predicted exhaustion composite" loading="lazy"><figcaption><b>E3 · Actual vs predicted</b><span>Exploratory six-item exhaustion composite</span></figcaption></figure>
+      </div>
+
+      <div class="limitations-grid">
+        <article class="limitation-card"><span class="limitation-icon">↗</span><h3>Self-reported measures</h3><p>Sleep duration and phone-use behaviours were self-reported and may be affected by recall and response biases.</p></article>
+        <article class="limitation-card"><span class="limitation-icon">◷</span><h3>Approximate conversions</h3><p>B2 and B8 were converted from response bands using midpoints; these are not continuous device logs.</p></article>
+        <article class="limitation-card"><span class="limitation-icon">⌖</span><h3>Institutional generalisation</h3><p>University-wise GroupKFold results were weaker and are supplementary internal held-out-group validation, not external validation.</p></article>
+        <article class="limitation-card"><span class="limitation-icon">◇</span><h3>Exploratory E3 target</h3><p>The six-item exhaustion composite is exploratory and should not be described as a fully validated burnout scale.</p></article>
+      </div>
+      <div class="notice-card bottom-notice"><span class="notice-icon">ⓘ</span><div><strong>Scope of this application</strong><p>This interface demonstrates saved model inference and the research's existing global SHAP results. It does not retrain models, reproduce cross-validation, store questionnaire submissions, or provide clinical screening.</p></div></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand"><span class="brand-mark">✳</span><strong>SLEEPLENS<span>.</span></strong></div>
+    <p>Explainable machine-learning research demonstration · Bangladesh</p>
+    <span>Built for academic presentation</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
